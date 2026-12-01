@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astro-lab-tools"
+version = "0.1.0"
+description = "Drivers, command sets and connection protocols for the CREOL frequency-comb bench instruments"
+readme = "README.md"
+license = {text = "BSD-3-Clause"}
+authors = [{name = "Dave Smith"}]
+requires-python = ">=3.9"
+dependencies = ["numpy", "pyserial>=3.5", "pyvisa>=1.11"]
+
+[project.optional-dependencies]
+ble = ["bleak>=0.21"]
+test = ["pytest", "scipy>=1.7"]
+
+[tool.setuptools.packages.find]
+include = ["astro_lab_tools*"]
+
+[tool.setuptools.package-data]
+astro_lab_tools = ["instruments/*.json", "instruments/fpga/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
